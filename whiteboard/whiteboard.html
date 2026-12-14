@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>Whiteboard</title>
+</head>
+<body>
+  <main>
+    <h1>Whiteboard</h1>
+    <div class="toolbar">
+      <label for="colorPicker">Boja</label>
+      <input type="color" id="colorPicker" value="#000000">
+      <label for="brushSize">Debljina</label>
+      <input type="range" id="brushSize" min="1" max="20" value="3">
+      <button type="button" id="eraserBtn">Briši</button>
+      <button type="button" id="clearBtn">Očisti ploču</button>
+      <button type="button" id="saveBtn">Snimi kao PNG</button>
+      <button type="button" id="pdfBtn">Snimi kao PDF</button>
+      <button type="button" id="emailBtn">Pošalji mailom</button>
+    </div>
+
+    <canvas id="board" width="900" height="500"></canvas>
+    <p id="boardStatus" role="status" hidden></p>
+  </main>
+
+  <dialog id="emailDialog" aria-labelledby="emailTitle">
+    <form id="emailForm">
+      <h2 id="emailTitle">Pošalji mailom</h2>
+      <p>Za slanje crteža, prvo ga snimi pa ga dodaj kao prilog u programu za mail.</p>
+      <label for="recipient">Email primaoca</label>
+      <input type="email" id="recipient" required autofocus>
+      <div class="dialog-actions">
+        <button type="submit">Pošalji</button>
+        <button type="button" id="cancelEmail">Poništi</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="javascript.js"></script>
+</body>
+</html>

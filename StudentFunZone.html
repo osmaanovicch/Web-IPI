@@ -23,6 +23,7 @@
 							<ul>
 								<li><a href="StudentFunZone.html?igra=bingo">Bingo</a></li>
 								<li><a href="StudentFunZone.html?igra=kviz">Kviz</a></li>
+								<li><a href="StudentFunZone.html?igra=whiteboard">Whiteboard</a></li>
 							</ul>
 						</details>
 					</li>
@@ -32,24 +33,28 @@
 		</header>
 		<article class="fun-zone">
 			<h2>Student Fun Zone</h2>
-			<nav class="fun-tabs" aria-label="Igre">
+			<nav class="fun-tabs" aria-label="Student Fun Zone">
 				<a href="?igra=bingo">Bingo</a>
 				<a href="?igra=kviz">Kviz</a>
+				<a href="?igra=whiteboard">Whiteboard</a>
 			</nav>
 			<iframe class="game-frame" title="Bingo" src="bingo.html"></iframe>
 		</article>
 		<script>
+			const tabs = [...document.querySelectorAll('.fun-tabs a')];
 			const game = new URLSearchParams(window.location.search).get('igra');
-			const showQuiz = game === 'kviz';
+			const routes = new Map([
+				['bingo', 'bingo.html'],
+				['kviz', 'kviz.html'],
+				['whiteboard', 'whiteboard/whiteboard.html']
+			]);
+
+			const selected = routes.has(game) ? game : 'bingo';
+			const tab = tabs.find(link => link.search === '?igra=' + selected);
 			const frame = document.querySelector('.game-frame');
-			const tabs = document.querySelectorAll('.fun-tabs a');
-
-			tabs[showQuiz ? 1 : 0].setAttribute('aria-current', 'page');
-
-			if (showQuiz) {
-				frame.title = 'Kviz';
-				frame.src = 'kviz.html';
-			}
+			tab.setAttribute('aria-current', 'page');
+			frame.title = tab.textContent;
+			frame.src = routes.get(selected);
 		</script>
         <footer>&copy; Internacionalna poslovno-informaciona akademija Tuzla</footer>
     </body>

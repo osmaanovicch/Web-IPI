@@ -1,0 +1,77 @@
+body {
+  margin: 0;
+  background: #fff;
+  color: #262a31;
+  font: .9rem/1.55 system-ui, sans-serif;
+}
+
+h1, h2 {
+  color: #971f36;
+  font: normal 1.5rem Georgia, serif;
+}
+
+.toolbar, .dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: .75rem;
+}
+
+.toolbar input[type="range"] {
+  width: 5rem;
+  accent-color: #971f36;
+}
+
+button {
+  padding: .4rem .65rem;
+  border: 1px solid #971f36;
+  border-radius: 3px;
+  background: #fff;
+  color: #971f36;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover, button[aria-pressed="true"] {
+  background: #f7e9ea;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+  background: #fff;
+  outline: 1px solid #e5dce0;
+  outline-offset: -1px;
+  touch-action: none;
+  cursor: url('marker.png') 0 30, crosshair;
+}
+
+dialog {
+  width: min(24rem, calc(100% - 3rem));
+  border: 1px solid #e5dce0;
+  color: inherit;
+}
+
+dialog::backdrop {
+  background: #262a3166;
+}
+
+dialog h2 {
+  margin-top: 0;
+}
+
+dialog input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: .25rem 0 .75rem;
+  padding: .4rem;
+  font: inherit;
+}
+
+.dialog-actions {
+  margin-bottom: 0;
+}
