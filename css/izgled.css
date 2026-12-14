@@ -241,6 +241,7 @@ select, input[type="text"], input[type="email"], textarea {
 
 .fun-tabs {
     display: flex;
+    flex-wrap: wrap;
     gap: .5rem;
     border-bottom: 1px solid var(--line);
 }

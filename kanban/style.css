@@ -1,0 +1,107 @@
+body {
+    margin: 0;
+    background: #fff;
+    color: #262a31;
+    font: .9rem/1.55 system-ui, sans-serif;
+}
+
+h1, h2 {
+    margin-top: 0;
+    color: #971f36;
+    font: normal 1.5rem Georgia, serif;
+}
+
+h1 {
+    margin-top: 1rem;
+}
+
+.buttons, .modal-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+button {
+    padding: .4rem .65rem;
+    border: 1px solid #971f36;
+    border-radius: 3px;
+    background: #fff;
+    color: #971f36;
+    font: inherit;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #f7e9ea;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .75rem;
+    margin-top: .75rem;
+}
+
+.column {
+    padding: .75rem;
+    border: 1px solid #e5dce0;
+    border-top: 2px solid #971f36;
+    background: #f8f6f7;
+}
+
+.column h2 {
+    margin-bottom: .5rem;
+    font-size: 1.15rem;
+}
+
+.taskList {
+    min-height: 12rem;
+}
+
+.column.is-over {
+    background: #f7e9ea;
+}
+
+.task {
+    margin-bottom: .5rem;
+    padding: .5rem .65rem;
+    border: 1px solid #e5dce0;
+    background: #fff;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    cursor: grab;
+    break-inside: avoid;
+}
+
+.dragging {
+    opacity: .5;
+}
+
+dialog {
+    width: min(24rem, calc(100% - 3rem));
+    border: 1px solid #e5dce0;
+    color: inherit;
+}
+
+dialog::backdrop {
+    background: #262a3166;
+}
+
+.modal-content input {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    margin: .25rem 0 .75rem;
+    padding: .4rem;
+    font: inherit;
+}
+
+@media (max-width: 540px) {
+    .board {
+        grid-template-columns: 1fr;
+    }
+
+    .taskList {
+        min-height: 4rem;
+    }
+}

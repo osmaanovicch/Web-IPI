@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanban ploča</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <h1>Kanban ploča</h1>
+
+        <div class="buttons">
+            <button type="button" id="addTaskBtn">Dodaj zadatak</button>
+            <button type="button" id="clearBoardBtn">Očisti ploču</button>
+            <button type="button" id="saveBoardBtn">Snimi kao PNG</button>
+            <button type="button" id="pdfBtn">Snimi kao PDF</button>
+            <button type="button" id="emailBtn">Pošalji mailom</button>
+        </div>
+
+        <div class="board">
+            <section class="column" data-status="todo">
+                <h2>Za uraditi</h2>
+                <div class="taskList"></div>
+            </section>
+            <section class="column" data-status="progress">
+                <h2>U toku</h2>
+                <div class="taskList"></div>
+            </section>
+            <section class="column" data-status="done">
+                <h2>Gotovo</h2>
+                <div class="taskList"></div>
+            </section>
+        </div>
+        <p id="boardStatus" role="status" hidden></p>
+    </main>
+
+    <dialog id="taskModal" aria-labelledby="taskTitle">
+        <form id="taskForm" class="modal-content">
+            <h2 id="taskTitle">Dodaj zadatak</h2>
+            <label for="taskInput">Opis zadatka</label>
+            <input type="text" id="taskInput" required autofocus>
+            <div class="modal-buttons">
+                <button type="submit">Dodaj</button>
+                <button type="button" id="modalCancel">Poništi</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="clearModal" aria-labelledby="clearTitle">
+        <div class="modal-content">
+            <h2 id="clearTitle">Očisti cijelu ploču?</h2>
+            <p>Ova se radnja ne može poništiti.</p>
+            <div class="modal-buttons">
+                <button type="button" id="clearYes">Očisti</button>
+                <button type="button" id="clearNo" autofocus>Poništi</button>
+            </div>
+        </div>
+    </dialog>
+
+    <dialog id="emailDialog" aria-labelledby="emailTitle">
+        <form id="emailForm" class="modal-content" data-subject="Kanban – IPI Akademija">
+            <h2 id="emailTitle">Pošalji mailom</h2>
+            <p>Snimi ploču pa je dodaj kao prilog u programu za mail.</p>
+            <label for="recipient">Email primaoca</label>
+            <input type="email" id="recipient" required autofocus>
+            <div class="modal-buttons">
+                <button type="submit">Pošalji</button>
+                <button type="button" id="cancelEmail">Poništi</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="../board-email.js"></script>
+    <script src="javascript.js"></script>
+</body>
+</html>

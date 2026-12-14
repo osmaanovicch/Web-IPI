@@ -26,12 +26,12 @@
   </main>
 
   <dialog id="emailDialog" aria-labelledby="emailTitle">
-    <form id="emailForm">
+    <form id="emailForm" class="modal-content" data-subject="Whiteboard – IPI Akademija">
       <h2 id="emailTitle">Pošalji mailom</h2>
       <p>Za slanje crteža, prvo ga snimi pa ga dodaj kao prilog u programu za mail.</p>
       <label for="recipient">Email primaoca</label>
       <input type="email" id="recipient" required autofocus>
-      <div class="dialog-actions">
+      <div class="modal-buttons">
         <button type="submit">Pošalji</button>
         <button type="button" id="cancelEmail">Poništi</button>
       </div>
@@ -39,6 +39,7 @@
   </dialog>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="../board-email.js"></script>
   <script src="javascript.js"></script>
 </body>
 </html>

@@ -10,7 +10,7 @@ h1, h2 {
   font: normal 1.5rem Georgia, serif;
 }
 
-.toolbar, .dialog-actions {
+.toolbar, .modal-buttons {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -63,7 +63,7 @@ dialog h2 {
   margin-top: 0;
 }
 
-dialog input {
+.modal-content input {
   display: block;
   box-sizing: border-box;
   width: 100%;
@@ -72,6 +72,6 @@ dialog input {
   font: inherit;
 }
 
-.dialog-actions {
+.modal-buttons {
   margin-bottom: 0;
 }
