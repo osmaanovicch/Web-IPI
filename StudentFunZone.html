@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="bs">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Kursevi IPI</title>
+		<link rel="stylesheet" href="css/izgled.css" type="text/css" />
+        <link rel="icon" href="favicon.ico" />
+    </head>
+    <body>
+        <header>
+			<a href="index.html">
+				<img src="slike/logo-ipi.png" alt="Kursevi IPI">
+			</a>
+			<nav>
+				<ul>
+					<li><a href="index.html">O kursevima</a></li>
+					<li><a href="popis.html">Popis kurseva</a></li>
+					<li><a href="raspored.html">Raspored kurseva</a></li>
+					<li class="fun-menu current-section">
+						<details>
+							<summary>Student Fun Zone</summary>
+							<ul>
+								<li><a href="StudentFunZone.html?igra=bingo">Bingo</a></li>
+								<li><a href="StudentFunZone.html?igra=kviz">Kviz</a></li>
+							</ul>
+						</details>
+					</li>
+					<li><a href="kontakt.html">Kontakt</a></li>
+				</ul>
+			</nav>
+		</header>
+		<article class="fun-zone">
+			<h2>Student Fun Zone</h2>
+			<nav class="fun-tabs" aria-label="Igre">
+				<a href="?igra=bingo">Bingo</a>
+				<a href="?igra=kviz">Kviz</a>
+			</nav>
+			<iframe class="game-frame" title="Bingo" src="bingo.html"></iframe>
+		</article>
+		<script>
+			const game = new URLSearchParams(window.location.search).get('igra');
+			const showQuiz = game === 'kviz';
+			const frame = document.querySelector('.game-frame');
+			const tabs = document.querySelectorAll('.fun-tabs a');
+
+			tabs[showQuiz ? 1 : 0].setAttribute('aria-current', 'page');
+
+			if (showQuiz) {
+				frame.title = 'Kviz';
+				frame.src = 'kviz.html';
+			}
+		</script>
+        <footer>&copy; Internacionalna poslovno-informaciona akademija Tuzla</footer>
+    </body>
+</html>
