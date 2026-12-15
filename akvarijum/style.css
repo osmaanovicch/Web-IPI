@@ -1,0 +1,101 @@
+body {
+  margin: 0;
+  background: #fff;
+  color: #262a31;
+  font: .9rem/1.55 system-ui, sans-serif;
+}
+
+h1, h2 {
+  color: #971f36;
+  font: normal 1.5rem Georgia, serif;
+}
+
+.toolbar, .modal-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+}
+
+button, select {
+  padding: .4rem .65rem;
+  border: 1px solid #971f36;
+  border-radius: 3px;
+  background: #fff;
+  color: #971f36;
+  font: inherit;
+}
+
+button, input[type="color"] {
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: #f7e9ea;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+#tankHelp {
+  margin: .75rem 0 .4rem;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+  outline: 1px solid #e5dce0;
+  outline-offset: -1px;
+  touch-action: none;
+  cursor: grab;
+}
+
+canvas:active {
+  cursor: grabbing;
+}
+
+.exports {
+  margin-top: .75rem;
+}
+
+dialog {
+  width: min(24rem, calc(100% - 3rem));
+  border: 1px solid #e5dce0;
+  color: inherit;
+}
+
+dialog::backdrop {
+  background: #262a3166;
+}
+
+dialog h2 {
+  margin-top: 0;
+}
+
+.modal-content input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: .25rem 0 .75rem;
+  padding: .4rem;
+  font: inherit;
+}
+
+.fish-name {
+  margin-top: .75rem;
+}
+
+.fish-name[hidden] {
+  display: none;
+}
+
+.fish-name input {
+  width: min(12rem, 100%);
+  padding: .4rem;
+  border: 1px solid #e5dce0;
+  font: inherit;
+}

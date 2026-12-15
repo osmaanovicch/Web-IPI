@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Akvarijum</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Akvarijum</h1>
+    <div class="toolbar">
+      <label for="itemType">Element</label>
+      <select id="itemType">
+        <optgroup label="Ribe">
+          <option value="zlatna">Zlatna ribica (površina)</option>
+          <option value="neonka">Neonka (sredina)</option>
+          <option value="klaun">Riba klaun (sredina)</option>
+          <option value="skalar">Skalar (sredina)</option>
+          <option value="diskus">Diskus (dno)</option>
+        </optgroup>
+        <optgroup label="Dekoracije">
+          <option value="trava">Trava</option>
+          <option value="kamen">Kamenčići</option>
+          <option value="skoljka">Školjka</option>
+        </optgroup>
+      </select>
+      <button type="button" id="addItem">Dodaj</button>
+      <button type="button" id="deleteItem" disabled>Obriši odabrano</button>
+      <label for="waterColor">Boja vode</label>
+      <input type="color" id="waterColor" value="#438da1">
+      <button type="button" id="feedBtn">Nahrani ribe</button>
+    </div>
+
+    <p id="tankHelp">Klikni na ribu da joj daš ime ili povuci element da ga pomjeriš. Svaka riba pliva u svojoj zoni: površina, sredina ili dno.</p>
+    <canvas id="tank" width="900" height="480" aria-label="Akvarijum" aria-describedby="tankHelp"></canvas>
+
+    <form id="fishNameForm" class="toolbar fish-name" hidden>
+      <label for="fishName">Ime ribe</label>
+      <input type="text" id="fishName" maxlength="24">
+      <button type="submit">Sačuvaj ime</button>
+    </form>
+
+    <div class="toolbar exports">
+      <button type="button" id="pngBtn">Snimi kao PNG</button>
+      <button type="button" id="pdfBtn">Snimi kao PDF</button>
+      <button type="button" id="emailBtn">Pošalji mailom</button>
+    </div>
+    <p id="tankStatus" role="status" hidden></p>
+  </main>
+
+  <dialog id="emailDialog" aria-labelledby="emailTitle">
+    <form id="emailForm" class="modal-content" data-subject="Akvarijum – IPI Akademija">
+      <h2 id="emailTitle">Pošalji mailom</h2>
+      <p>Snimi akvarijum pa ga dodaj kao prilog u programu za mail.</p>
+      <label for="recipient">Email primaoca</label>
+      <input type="email" id="recipient" required autofocus>
+      <div class="modal-buttons">
+        <button type="submit">Pošalji</button>
+        <button type="button" id="cancelEmail">Poništi</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="../board-email.js"></script>
+  <script src="javascript.js"></script>
+</body>
+</html>
