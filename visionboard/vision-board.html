@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vision Board</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Vision Board</h1>
+    <div class="toolbar">
+      <button type="button" id="addNoteBtn">+ Bilješka</button>
+      <button type="button" id="addImageBtn">+ Slika</button>
+      <button type="button" id="addQuoteBtn">+ Citat</button>
+      <button type="button" id="saveBtn">Sačuvaj ploču</button>
+      <button type="button" id="clearBtn">Očisti ploču</button>
+      <button type="button" id="pdfBtn">Snimi kao PDF</button>
+      <button type="button" id="emailBtn">Pošalji mailom</button>
+    </div>
+
+    <div id="board" aria-label="Ploča za bilješke, slike i citate"></div>
+    <p id="boardStatus" role="status"></p>
+  </main>
+
+  <dialog id="emailDialog" aria-labelledby="emailTitle">
+    <form id="emailForm" class="modal-content" data-subject="Vision Board – IPI Akademija">
+      <h2 id="emailTitle">Pošalji mailom</h2>
+      <p>Snimi ploču kao PDF pa je dodaj kao prilog u programu za mail.</p>
+      <label for="recipient">Email primaoca</label>
+      <input type="email" id="recipient" required autofocus>
+      <div class="modal-buttons">
+        <button type="submit">Pošalji</button>
+        <button type="button" id="cancelEmail">Poništi</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="../board-email.js"></script>
+  <script src="javascript.js"></script>
+</body>
+</html>

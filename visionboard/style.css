@@ -1,0 +1,126 @@
+body {
+  margin: 0;
+  background: #fff;
+  color: #262a31;
+  font: .9rem/1.55 system-ui, sans-serif;
+}
+
+h1, h2 {
+  color: #971f36;
+  font: normal 1.5rem Georgia, serif;
+}
+
+.toolbar, .modal-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+button {
+  padding: .4rem .65rem;
+  border: 1px solid #971f36;
+  border-radius: 3px;
+  background: #fff;
+  color: #971f36;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #f7e9ea;
+}
+
+#board {
+  position: relative;
+  box-sizing: border-box;
+  height: 420px;
+  margin-top: .75rem;
+  overflow: hidden;
+  border: 1px solid #e5dce0;
+  border-top: 2px solid #971f36;
+  background: #f8f6f7;
+}
+
+.board-item {
+  position: absolute;
+  box-sizing: border-box;
+  width: min(11rem, 100%);
+  max-height: 100%;
+  padding: 1.8rem .6rem .6rem;
+  overflow: auto;
+  border: 1px solid #e5dce0;
+  background: #fff;
+}
+
+.note.color1 { background: #fff5ce; }
+.note.color2 { background: #f7e9ea; }
+.note.color3 { background: #e8f2ec; }
+.note.color4 { background: #faede1; }
+.note.color5 { background: #f0e5eb; }
+.note.color6 { background: #e5eef6; }
+
+.quote .item-content {
+  font-family: Georgia, serif;
+  font-style: italic;
+}
+
+.item-content {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.pinned-img {
+  width: min(9rem, 100%);
+}
+
+.pinned-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.item-tools {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  padding-inline: .25rem;
+}
+
+.item-tools button {
+  border: 0;
+  padding: .1rem .35rem;
+  background: transparent;
+}
+
+.item-tools button:hover {
+  background: #f7e9ea;
+}
+
+.move-btn {
+  touch-action: none;
+  cursor: grab;
+}
+
+dialog {
+  width: min(24rem, calc(100% - 3rem));
+  border: 1px solid #e5dce0;
+  color: inherit;
+}
+
+dialog::backdrop {
+  background: #262a3166;
+}
+
+dialog h2 {
+  margin-top: 0;
+}
+
+.modal-content input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: .25rem 0 .75rem;
+  padding: .4rem;
+  font: inherit;
+}
