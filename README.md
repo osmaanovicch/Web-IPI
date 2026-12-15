@@ -27,4 +27,4 @@ Kliknite na ribu, upišite ime i izaberite **Sačuvaj ime**. Ime se prikazuje iz
 
 - [html2pdf.js](https://github.com/eKoopmans/html2pdf.js) za izvoz Bingo lista, Whiteboarda, Vision Boarda, Kanbana i Akvarijuma.
 - Logo, fotografije, kursor za Whiteboard i slike Vision Boarda preuzeti su iz dostavljenih materijala vježbi.
-- Ribe, dekoracije i pijesak nacrtani su u JavaScriptu pomoću HTML Canvas API-ja.
+- Ribe, dekoracije i pijesak nacrtani su u JavaScriptu pomoću HTML Canvas.
